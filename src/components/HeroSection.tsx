@@ -1,5 +1,5 @@
 import { personalInfo } from "@/lib/data";
-import { Mail, Github, MapPin, Linkedin, Phone } from "lucide-react";
+import { Mail, Github, MapPin, Linkedin, Phone, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import MotionWrapper from "./MotionWrapper";
 
@@ -36,11 +36,24 @@ export default function HeroSection() {
           {/* Left — Text */}
           <div className="text-center md:text-left">
             <motion.h1
-              className="text-4xl font-bold mb-1"
+              className="text-4xl font-bold mb-1 flex items-center justify-center md:justify-start gap-2"
               variants={childVariants}
             >
-              {personalInfo.name}{" "}
-              <span className="inline-block animate-pulse">✨</span>
+              {personalInfo.name}
+              <motion.span
+                className="inline-block"
+                animate={{
+                  scale: [1, 1.2, 1],
+                  rotate: [0, 10, -10, 0]
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  repeatDelay: 1
+                }}
+              >
+                <Sparkles className="h-6 w-6 text-purple-500" />
+              </motion.span>
             </motion.h1>
 
             <motion.p
@@ -140,7 +153,7 @@ export default function HeroSection() {
           <div className="bg-gradient-to-r from-purple-500/10 to-pink-500/10 backdrop-blur-sm backdrop-filter p-4 rounded-lg border border-purple-500/20 dark:border-purple-500/10 shadow-sm">
             <p className="text-muted-foreground pl-4 py-2 mb-0 relative text-sm leading-relaxed">
               <span className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-purple-500 to-pink-500 rounded-full" />
-              🚀 {personalInfo.summary}
+              {personalInfo.summary}
             </p>
           </div>
         </MotionWrapper>

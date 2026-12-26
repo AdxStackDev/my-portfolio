@@ -218,30 +218,25 @@ export const certifications = [
     name: "Machine Learning with Python",
     issuer: "IBM",
     date: "2025",
-    icon: "🤖",
   },
   {
     name: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services (AWS)",
     date: "2026",
-    icon: "☁️",
   },
   {
     name: "Foundations of Prompt Engineering",
     issuer: "Amazon Web Services (AWS)",
     date: "2026",
-    icon: "📊",
   },
   {
     name: "Python for Data Science",
     issuer: "IBM",
     date: "2025",
-    icon: "🐍",
   },
   {
     name: "Power BI",
     issuer: "Simplilearn",
     date: "2025",
-    icon: "📈",
   },
 ];

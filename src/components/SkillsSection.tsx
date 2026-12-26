@@ -3,6 +3,7 @@ import { skills } from "@/lib/data";
 import { motion } from "framer-motion";
 import MotionWrapper from "./MotionWrapper";
 import { GlassCard } from "./ui/glass-card";
+import { skillCategoryIcons } from "@/lib/icons";
 
 function SkillTag({ skill, index }: { skill: string; index: number }) {
   return (
@@ -42,14 +43,13 @@ const categoryVariants = {
 };
 
 const SKILL_CATEGORIES = [
-  { label: "⚙️ Backend", key: "backend" },
-  { label: "🎨 Frontend", key: "frontend" },
-  { label: "🗄️ Databases", key: "databases" },
-  { label: "☁️ Cloud & DevOps", key: "cloudAndDevOps" },
-  { label: "🤖 AI / ML", key: "aiAndMl" },
-  { label: "🔐 API & Auth", key: "apiAndAuth" },
-  { label: "🔌 Integrations", key: "integrations" },
-  { label: "🛠️ Tools", key: "tools" },
+  { label: "Backend", key: "backend" as const },
+  { label: "Frontend", key: "frontend" as const },
+  { label: "Databases", key: "databases" as const },
+  { label: "Cloud & DevOps", key: "cloudAndDevOps" as const },
+  { label: "AI / ML", key: "aiAndMl" as const },
+  { label: "API & Auth", key: "apiAndAuth" as const },
+  { label: "Tools", key: "tools" as const },
 ];
 
 export default function SkillsSection() {
@@ -57,8 +57,14 @@ export default function SkillsSection() {
     <section id="skills" className="py-12 bg-gradient-to-b from-background to-muted/20">
       <div className="container max-w-4xl mx-auto px-6 md:px-4">
         <MotionWrapper>
-          <h2 className="text-2xl font-bold mb-8 text-center md:text-left">
-            🛠️ Technical Skills
+          <h2 className="text-2xl font-bold mb-8 text-center md:text-left flex items-center justify-center md:justify-start gap-2">
+            <motion.span
+              animate={{ rotate: [0, 10, -10, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              {React.createElement(skillCategoryIcons.tools, { className: "h-6 w-6 text-purple-500" })}
+            </motion.span>
+            Technical Skills
           </h2>
         </MotionWrapper>
 
@@ -69,22 +75,26 @@ export default function SkillsSection() {
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
         >
-          {SKILL_CATEGORIES.map(({ label, key }) => (
-            <motion.div key={key} variants={categoryVariants}>
-              <GlassCard className="p-4">
-                <h3 className="text-sm font-semibold mb-3 text-center md:text-left text-muted-foreground uppercase tracking-wider">
-                  {label}
-                </h3>
-                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                  {skills[key as keyof typeof skills].map(
-                    (skill: string, index: number) => (
-                      <SkillTag key={skill} skill={skill} index={index} />
-                    )
-                  )}
-                </div>
-              </GlassCard>
-            </motion.div>
-          ))}
+          {SKILL_CATEGORIES.map(({ label, key }) => {
+            const Icon = skillCategoryIcons[key];
+            return (
+              <motion.div key={key} variants={categoryVariants}>
+                <GlassCard className="p-4">
+                  <h3 className="text-sm font-semibold mb-3 text-center md:text-left text-muted-foreground uppercase tracking-wider flex items-center justify-center md:justify-start gap-2">
+                    <Icon className="h-4 w-4 text-purple-500" />
+                    {label}
+                  </h3>
+                  <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                    {skills[key].map(
+                      (skill: string, index: number) => (
+                        <SkillTag key={skill} skill={skill} index={index} />
+                      )
+                    )}
+                  </div>
+                </GlassCard>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

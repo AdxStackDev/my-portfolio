@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 interface TimelineItemProps {
-  title: string;
-  subtitle: string;
-  date: string;
+  title: string | React.ReactNode;
+  subtitle: string | React.ReactNode;
+  date: string | React.ReactNode;
   isLast?: boolean;
   index?: number;
   children?: React.ReactNode;
