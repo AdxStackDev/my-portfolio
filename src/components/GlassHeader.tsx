@@ -18,7 +18,7 @@ export default function GlassHeader() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          ✨ {personalInfo.name}
+          {personalInfo.name}
         </motion.a>
 
         {/* Desktop Navigation */}
@@ -34,7 +34,7 @@ export default function GlassHeader() {
                 transition={{ duration: 0.2, delay: index * 0.1 }}
                 whileHover={{ y: -2 }}
               >
-                {item === "experience" && "💼 "}
+                {item === "experience" && <i className="fa-duotone fa-regular fa-arrow-up-9-1"></i>}
                 {item === "skills" && "🛠️ "}
                 {item === "projects" && "🚀 "}
                 {item === "certifications" && "🏆 "}
